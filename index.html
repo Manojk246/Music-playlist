@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Music Player</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h2 class="heading">My Music</h2>
+
+<div class="tracks">
+
+  <div class="track" data-src="song1.mp3" data-title="Monica" data-artist="Artist One">
+    <strong>Monica</strong>
+    <span>Artist One</span>
+  </div>
+
+  <div class="track" data-src="song2.mp3" data-title="Oorum blood" data-artist="Artist Two">
+    <strong>Oorum blood</strong>
+    <span>Artist Two</span>
+  </div>
+
+  <div class="track" data-src="song3.mp3" data-title="Something something" data-artist="Artist Three">
+    <strong>Something something</strong>
+    <span>Artist Three</span>
+  </div>
+
+</div>
+
+<footer class="player">
+  <div>
+    <div id="title" class="song-title">Select a song</div>
+    <div id="artist" class="song-artist"></div>
+  </div>
+
+  <audio id="player" controls></audio>
+</footer>
+
+<script>
+const tracks = document.querySelectorAll(".track");
+const player = document.getElementById("player");
+const title = document.getElementById("title");
+const artist = document.getElementById("artist");
+
+tracks.forEach(track => {
+  track.addEventListener("click", () => {
+    player.src = track.dataset.src;
+    title.textContent = track.dataset.title;
+    artist.textContent = track.dataset.artist;
+    player.play();
+  });
+});
+</script>
+
+</body>
+</html>
